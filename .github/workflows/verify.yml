@@ -1,0 +1,24 @@
+name: Verify sharp triangle fourth-moment certificates
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check quartic identities, witnesses, and exact positivity certificates
+        run: |
+          python3 verify_small_triples.py
+          python3 verify_triple_threshold.py
+      - name: Verify with independent polarization and matrix calculations
+        run: |
+          python3 -m venv "$RUNNER_TEMP/triangle-audit"
+          "$RUNNER_TEMP/triangle-audit/bin/python" -m pip install 'sympy==1.14.0' 'mpmath==1.3.0'
+          "$RUNNER_TEMP/triangle-audit/bin/python" audit_triangle_gram.py
+          "$RUNNER_TEMP/triangle-audit/bin/python" audit_small_triangle_grams.py
