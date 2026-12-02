@@ -39,6 +39,8 @@ At \(n=12\), designate three vertices. Put weight 26 on their three internal edg
 
 ## Complementary subset size
 
+The general complement transfer was recorded by bobjones523 in public note 914258 and formalized at score level by balacccpbule-ux in note 951456. We use it to transfer the threshold theorem.
+
 For \(v\ge13\) the theorem also gives \(c(v-3,v)=1/(v-2)\). More generally, when \(k,\ell\ge2\) and \(k+\ell=v\), taking set complements identifies the two spaces of score vectors. In fact, put \(t=\sum_e w_e\), \(d_i=\sum_{j\ne i}w_{ij}\), and
 \[
  u_{ij}=w_{ij}-\frac{d_i+d_j}{\ell-1}+\frac{t}{\binom{\ell}{2}}.

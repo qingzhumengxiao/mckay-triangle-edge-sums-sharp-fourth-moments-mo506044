@@ -52,7 +52,7 @@ Now \(Q\) is zero on the span of all \(z(w(A))\). On the orthogonal complement o
 
 For \(v=3,4,5\), \(\sum_T y_T^4\le(\sum_T y_T^2)^2\). With \(|A|=3,\alpha=-1/2,\beta=1\), only \(T=A\) has nonzero score: an available triple different from \(A\) has one or two vertices in \(A\). For \(v=6\), [the six-point proof](proof-en.md) gives the sharp value and all maximizers. For \(v\ge13\), the [integer certificate and propagation proof](triple-threshold-en.md) shows precisely one edge is nonzero at equality.
 
-Taking set complements identifies the score spaces for subset sizes \(k\) and \(v-k\). Explicitly, for a score on \(k\)-sets from edges \(w\), set \(\ell=v-k\), \(d_i=\sum_{j\ne i}w_{ij}\), \(t=\sum_e w_e\), and use the weights
+Taking set complements identifies the score spaces for subset sizes \(k\) and \(v-k\). This duality, including normalized two-class existence, was previously recorded by bobjones523 in public note 914258; balacccpbule-ux reported a Lean verification of the score transfer in note 951456. Explicitly, for a score on \(k\)-sets from edges \(w\), set \(\ell=v-k\), \(d_i=\sum_{j\ne i}w_{ij}\), \(t=\sum_e w_e\), and use the weights
 \[
  u_{ij}=w_{ij}-\frac{d_i+d_j}{\ell-1}+\frac{t}{\binom{\ell}{2}}.
 \]
